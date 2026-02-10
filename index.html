@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ترميز الصفحة وتوافقها مع الأجهزة المختلفة -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- عنوان الموقع الذي يظهر في شريط المتصفح -->
+    <title>Gaza Student Market</title>
+    
+    <!-- ربط أنماط Bootstrap 5 من CDN لتصميم متجاوب -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- ربط أيقونات Font Awesome للعناصر البصرية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- ربط ملف الأنماط المخصص للمشروع -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- قسم Hero: الشريط العلوي الجذاب مع خلفية صورة ونص ترحيبي -->
+    <div class="hero-bg text-center text-white">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Welcome to Gaza Student Market</h1>
+            <p class="lead">The best place to buy and sell student tools, books, and electronics.</p>
+            
+            <!-- شريط بحث رئيسي يسمح بالتصفية الفورية أثناء الكتابة -->
+            <div class="d-flex justify-content-center mt-4">
+                <input type="text" id="mainSearch" class="form-control w-50 shadow" 
+                       placeholder="What are you looking for?" onkeyup="filterProducts()">
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم عرض المنتجات حسب الفئات الأكاديمية -->
+    <div class="container-fluid px-0">
+
+        <!-- فئة الأدوات الطبية -->
+        <div class="cat-strip bg-medical px-4">
+            <h3 class="mb-0"><i class="fas fa-stethoscope me-2"></i>Medical Tools</h3>
+            <!-- زر إضافة منتج جديد ضمن هذه الفئة -->
+            <button class="btn-add" data-bs-toggle="modal" data-bs-target="#addModal" onclick="setCategory('medical')">+</button>
+        </div>
+        <div class="container my-4"><div class="row" id="medical-grid"></div></div>
+
+        <!-- فئة أدوات الهندسة -->
+        <div class="cat-strip bg-engineering px-4">
+            <h3 class="mb-0"><i class="fas fa-drafting-compass me-2"></i>Engineering Tools</h3>
+            <button class="btn-add" data-bs-toggle="modal" data-bs-target="#addModal" onclick="setCategory('engineering')">+</button>
+        </div>
+        <div class="container my-4"><div class="row" id="engineering-grid"></div></div>
+
+        <!-- فئة الحواسيب والإلكترونيات -->
+        <div class="cat-strip bg-tech px-4">
+            <h3 class="mb-0"><i class="fas fa-laptop me-2"></i>Laptops & Electronics</h3>
+            <button class="btn-add" data-bs-toggle="modal" data-bs-target="#addModal" onclick="setCategory('tech')">+</button>
+        </div>
+        <div class="container my-4"><div class="row" id="tech-grid"></div></div>
+
+        <!-- فئة الكتب والمراجع -->
+        <div class="cat-strip bg-books px-4">
+            <h3 class="mb-0"><i class="fas fa-book me-2"></i>Books & References</h3>
+            <button class="btn-add" data-bs-toggle="modal" data-bs-target="#addModal" onclick="setCategory('books')">+</button>
+        </div>
+        <div class="container my-4"><div class="row" id="books-grid"></div></div>
+
+        <!-- فئة الفنون والعمارة -->
+        <div class="cat-strip bg-arts px-4">
+            <h3 class="mb-0"><i class="fas fa-palette me-2"></i>Arts & Architecture</h3>
+            <button class="btn-add" data-bs-toggle="modal" data-bs-target="#addModal" onclick="setCategory('arts')">+</button>
+        </div>
+        <div class="container my-4"><div class="row" id="arts-grid"></div></div>
+    </div>
+
+    <!-- نموذج Modal لإضافة منتج جديد (يظهر كنافذة منبثقة) -->
+    <div class="modal fade" id="addModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow-lg border-0">
+                <!-- رأس النافذة يعرض اسم الفئة المختارة -->
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title">Sell in <span id="modalCat"></span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                
+                <!-- جسم النموذج: يحتوي حقول إدخال بيانات المنتج -->
+                <div class="modal-body p-4">
+                    <form id="listingForm">
+                        <!-- حقل خفي لتخزين فئة المنتج المحددة -->
+                        <input type="hidden" id="catInput">
+                        
+                        <!-- اسم المنتج -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Item Name</label>
+                            <input type="text" id="itemName" class="form-control" required>
+                        </div>
+                        
+                        <!-- السعر ورقم الواتساب (مصفوفة في صف واحد) -->
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="form-label fw-bold">Price (ILS)</label>
+                                <input type="number" id="itemPrice" class="form-control" required>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="form-label fw-bold">WhatsApp Number</label>
+                                <input type="text" id="itemPhone" class="form-control" placeholder="059xxxxxxx" required>
+                            </div>
+                        </div>
+                        
+                        <!-- حقل الجامعة: يظهر فقط لفئتي الطب والكتب -->
+                        <div id="uniField" class="mb-3 d-none">
+                            <label class="form-label fw-bold">University</label>
+                            <select id="itemUni" class="form-select">
+                                <option value="Al-Aqsa">Al-Aqsa University</option>
+                                <option value="Al-Azhar">Al-Azhar University</option>
+                                <option value="IUG">IUG</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <!-- رابط الصورة (يدويًا عبر نسخ الرابط) -->
+                        <div class="mb-3">
+                           <label class="form-label fw-bold text-dark">صورة العنصر (رابط)</label>
+                           <input type="text" id="itemImg" class="form-control" placeholder="انسخ رابط الصورة">
+                        </div>
+                        
+                        <!-- وصف اختياري للمنتج -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Description</label>
+                            <textarea id="itemDesc" class="form-control" rows="2"></textarea>
+                        </div>
+                        
+                        <!-- زر النشر النهائي -->
+                        <button type="button" class="btn btn-dark w-100 py-2 fw-bold" onclick="addNewItem()">Publish Item</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ربط مكتبات JavaScript من CDN -->
+    <!-- Bootstrap Bundle (يتضمن Popper.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- مكتبة Supabase Client للاتصال بقاعدة البيانات السحابية -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- ملف المنطق الرئيسي للمشروع -->
+    <script src="script.js"></script>
+</body>
+</html>

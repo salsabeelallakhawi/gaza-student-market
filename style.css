@@ -1,0 +1,68 @@
+/* الألوان الأساسية لكل فئة — استخدمتها علشان كل قسم يكون له لون مميز */
+:root {
+    --medical-color: #e63946;     /* أحمر للطب */
+    --engineering-color: #457b9d; /* أزرق للهندسة */
+    --tech-color: #1d3557;        /* أزرق غامق للتكنولوجيا */
+    --books-color: #f4a261;       /* برتقالي للكتب */
+    --arts-color: #8338ec;        /* بنفسجي للفنون */
+}
+
+/* خلفية الموقع العامة ونوع الخط */
+body { 
+    background-color: #f8f9fa; 
+    font-family: 'Segoe UI', sans-serif; 
+}
+
+/* شريط الترحيب العلوي (Hero Section) */
+.hero-bg {
+    /* خلفية سوداء شفافة فوق صورة حرم جامعي */
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&w=1470&q=80');
+    background-size: cover; 
+    background-position: center; 
+    padding: 100px 0;
+}
+
+/* شريط العنوان لكل فئة (مثل "Medical Tools") */
+.cat-strip {
+    color: white; 
+    padding: 15px 30px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* ظل خفيف علشان يظهر منفصل */
+    margin-top: 20px;
+}
+
+/* ألوان الخلفية لكل فئة باستخدام المتغيرات اللي فوق */
+.bg-medical { background-color: var(--medical-color); }
+.bg-engineering { background-color: var(--engineering-color); }
+.bg-tech { background-color: var(--tech-color); }
+.bg-books { background-color: var(--books-color); }
+.bg-arts { background-color: var(--arts-color); }
+
+/* زر الإضافة (+) اللي بجانب كل فئة */
+.btn-add {
+    background: white; 
+    color: #333; 
+    border: none; 
+    width: 40px; 
+    height: 40px;
+    border-radius: 50%; /* دائري */
+    font-size: 24px; 
+    font-weight: bold; 
+    transition: 0.3s; /* تأثير انتقال ناعم */
+}
+
+/* لما يمرّر المستخدم على الزر (+)، يدور ويظهر له ظل أبيض */
+.btn-add:hover { 
+    transform: rotate(90deg); 
+    box-shadow: 0 0 15px rgba(255,255,255,0.5); 
+}
+
+/* كروت المنتجات — لما يمرّر عليها المستخدم، ترتفع شوية */
+.item-card { 
+    transition: 0.3s; 
+}
+.item-card:hover { 
+    transform: translateY(-5px); 
+}
